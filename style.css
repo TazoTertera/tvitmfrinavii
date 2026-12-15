@@ -1,0 +1,149 @@
+
+body {
+  overflow: hidden;
+}
+
+.slider {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.label {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 24px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+
+.s1 {
+  z-index: 4;
+  animation: slideOut 1s ease-in-out 4s forwards;
+}
+
+.s2 {
+  z-index: 3;
+  background: linear-gradient(to bottom, #1e90ff, #87cefa);
+  animation: slideOut 1s ease-in-out 8.5s forwards;
+}
+
+.s3 {
+  z-index: 2;
+  animation: slideOut 1s ease-in-out 13s forwards;
+}
+
+.s4 {
+  z-index: 1;
+}
+
+
+.main-plane {
+  position: absolute;
+  width: 340px;
+  z-index: 20;
+  animation: fullJourney 15s ease-in-out forwards;
+}
+
+.plane-pic {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+
+.cloud {
+  position: absolute;
+  font-size: 90px;
+  opacity: 0.8;
+}
+.c1 { top: 20%; left: 20%; }
+.c2 { top: 45%; right: 20%; }
+
+
+.happy-card {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 15px 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 3px solid gold;
+  z-index: 15;
+  opacity: 0;
+  animation: showCard 1s ease forwards 14s;
+}
+
+.happy-pic {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid gold;
+  animation: jump 0.5s infinite alternate;
+}
+
+.happy-text {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+
+@keyframes slideOut {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+
+@keyframes fullJourney {
+  
+  0%   { left: 8%; bottom: 10%; transform: rotate(0deg); }
+  12%  { left: 22%; bottom: 12%; transform: rotate(-10deg); }
+  25%  { left: 75%; bottom: 75%; transform: rotate(-20deg); }
+
+ 
+  32%  { left: 5%; bottom: 45%; transform: rotate(0deg); }
+  55%  { left: 65%; bottom: 50%; transform: rotate(0deg); }
+
+ 
+  62%  { left: 15%; bottom: 65%; transform: rotate(15deg); }
+  80%  { left: 55%; bottom: 12%; transform: rotate(0deg); }
+
+ 
+  90%  { left: 10%; bottom: 45%; transform: rotate(10deg); }
+  100% { left: 38%; bottom: 12%; transform: rotate(0deg); }
+}
+
+@keyframes showCard {
+  to { opacity: 1; }
+}
+
+@keyframes jump {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
